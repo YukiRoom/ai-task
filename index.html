@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>あなた専用 AI秘書型タスク管理</title>
+<style>
+  :root{--blue:#2f6fec;--light:#f4f8ff;--line:#e3e9f5;--text:#1f2937;--muted:#6b7280;--card:#fff;--red:#ff6b6b;--yellow:#f5b642;--green:#49b675;--cyan:#35b8c7;--orange:#ff8a3d;}
+  *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;background:linear-gradient(135deg,#fff,#f7fbff);color:var(--text)}
+  .app{display:grid;grid-template-columns:92px 1fr;min-height:100vh}.side{padding:22px 10px;border-right:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px;align-items:center}.bot{width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 8px 20px #2f6fec35}.brand{font-weight:700;font-size:14px}.nav{width:70px;padding:12px 6px;border-radius:14px;text-align:center;font-size:12px;color:#374151;cursor:pointer}.nav.active,.nav:hover{background:#eaf2ff;color:var(--blue);font-weight:700}.nav span{display:block;font-size:22px;margin-bottom:5px}.quote{margin-top:auto;border:1px solid var(--line);border-radius:16px;padding:12px;font-size:12px;line-height:1.8;background:white;color:#334155;width:88px}.main{padding:34px 42px}.top{display:flex;justify-content:space-between;align-items:start;margin-bottom:26px}.top h1{margin:0 0 8px;font-size:28px}.top p{margin:0;color:#64748b}.btn{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 16px;color:var(--blue);font-weight:700;cursor:pointer;box-shadow:0 4px 16px #2f6fec12}.btn.primary{background:var(--blue);color:white}.grid{display:grid;grid-template-columns:1.08fr 1.35fr .98fr;gap:18px}.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(36,76,130,.08);padding:24px}.card h2{margin:0 0 16px;font-size:20px}.badge{display:inline-flex;align-items:center;justify-content:center;background:#eaf2ff;color:var(--blue);border-radius:999px;padding:4px 10px;font-size:13px;margin-left:8px}.inputrow{display:flex;gap:8px;margin-bottom:18px}.inputrow input{flex:1;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:14px}.add{width:42px;border:0;border-radius:12px;background:#f1f5f9;font-size:22px;color:#64748b;cursor:pointer}.list{display:flex;flex-direction:column}.item{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:15px 0}.dot{width:8px;height:8px;background:#b8c1d1;border-radius:50%}.time{color:#64748b;font-size:13px}.check{width:20px;height:20px;border:2px solid #c4cddc;border-radius:5px;cursor:pointer}.item.done .title{text-decoration:line-through;color:#94a3b8}.priority{font-size:12px;border-radius:8px;padding:4px 8px;font-weight:700}.p5{background:#ffecec;color:#e44}.p4{background:#fff2df;color:#d9821f}.p3{background:#fff7d8;color:#a96d00}.p2{background:#e9f8ef;color:#20915a}.hero{border:1px solid #cfe0ff;background:linear-gradient(120deg,#fff,#f3f8ff);border-radius:14px;padding:20px;margin-bottom:20px}.hero small{color:var(--blue);font-weight:800}.rowmeta{display:flex;gap:12px;color:#64748b}.link{color:var(--blue);font-weight:700;cursor:pointer}.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.bar{height:100%;width:0%;background:var(--blue);transition:.3s}.ai{display:flex;gap:12px;align-items:center;border:1px solid #cfe0ff;border-radius:14px;background:#f8fbff;padding:16px;margin-top:24px}.miniBot{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;margin:18px 0 26px;color:#475569}.cal .on{background:var(--blue);color:white;border-radius:50%;padding:8px}.event{padding:10px 0;color:#334155}.event:before{content:"";display:inline-block;width:7px;height:7px;background:var(--blue);border-radius:50%;margin-right:10px}.folder{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:11px 0}.folderIcon{width:24px;height:18px;border-radius:4px;background:var(--blue)}.f2{background:var(--green)}.f3{background:var(--yellow)}.f4{background:var(--orange)}.f5{background:var(--cyan)}.count{background:#f1f5f9;border-radius:999px;padding:4px 9px;font-size:12px}.tabs{display:none}.panel{display:none}.panel.active{display:block}.review pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.8}.empty{color:#94a3b8;text-align:center;padding:20px}.toast{position:fixed;right:24px;bottom:24px;background:#111827;color:white;padding:12px 16px;border-radius:12px;opacity:0;transition:.25s}.toast.show{opacity:1}.deleteBtn{border:0;background:#fff1f2;color:#e11d48;border-radius:10px;padding:7px 9px;cursor:pointer;font-weight:700}.deleteBtn:hover{background:#ffe4e6}.scheduleForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.scheduleForm input{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}.scheduleForm input[type="text"]{grid-column:1 / -1}.scheduleForm button{grid-column:1 / -1}.scheduleItem{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.scheduleMeta{color:#64748b;font-size:12px;margin-top:3px}.projectForm{display:flex;gap:8px;margin:0 0 18px}.projectForm input,.projectTaskInput{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}.projectForm input{flex:1}.projectBox{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fff}.projectHead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.taskSelect{border:1px solid var(--line);border-radius:9px;padding:6px 8px;color:#475569;background:#fff}.projectAddRow{display:flex;gap:8px;margin-top:10px}.projectAddRow input{flex:1}@media(max-width:980px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:2;flex-direction:row;width:100%;overflow:auto}.quote{display:none}.main{padding:22px 16px}.grid{grid-template-columns:1fr}.top{display:block}.btn{margin-top:12px}.nav{min-width:70px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="bot">🤖</div><div class="brand">AI秘書</div>
+    <div class="nav active" data-panel="home"><span>🏠</span>ホーム</div>
+    <div class="nav" data-panel="inbox"><span>📥</span>Inbox</div>
+    <div class="nav" data-panel="tasks"><span>☑️</span>タスク</div>
+    <div class="nav" data-panel="projects"><span>📁</span>プロジェクト</div>
+    <div class="nav" data-panel="schedule"><span>📅</span>予定</div>
+    <div class="nav" data-panel="done"><span>✅</span>完了</div>
+    <div class="quote">⭐ 今日の一言<br>小さな一歩が未来を作ります。</div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1 id="greeting">おはようございます！ 👋</h1><p>今日も一緒に、やることを整理していきましょう。</p></div>
+      <div><button class="btn primary" onclick="todayPlease()">今日お願い</button> <button class="btn" onclick="endDay()">終了</button> <button class="btn" onclick="weeklyReview()">週レビュー</button></div>
+    </div>
+    <section id="home" class="panel active"><div class="grid"><div class="card"><h2>Inbox（思いつき置き場）<span class="badge" id="inboxCount">0</span></h2><div class="inputrow"><input id="newTask" placeholder="思いついたことをそのまま入力..." onkeydown="if(event.key==='Enter')addTask()"><button class="add" onclick="addTask()">＋</button></div><div id="inboxList" class="list"></div></div><div class="card"><h2>今日やること <span class="badge" id="todayCount">0件</span></h2><div class="hero" id="firstTask"><small>✨ 最初にやるべき1件</small><h3>Inboxに思いつきを入れて「今日お願い」を押してください</h3><p>AI秘書が3〜5件に絞ります。</p></div><div id="todayList" class="list"></div><h3>今日の進捗 <span style="float:right" id="progressText">0 / 0 完了</span></h3><div class="progress"><div class="bar" id="bar"></div></div><div class="ai"><div class="miniBot">🤖</div><div id="advice">整理はAIにおまかせ。あなたは「書く」と「やる」だけで大丈夫です。</div></div></div><div><div class="card"><h2>カレンダー</h2><div style="color:#64748b">予定を登録できます</div><div class="scheduleForm"><input id="scheduleDate" type="date"><input id="scheduleTime" type="time"><input id="scheduleTitle" type="text" placeholder="予定名を入力..." onkeydown="if(event.key==='Enter')addSchedule()"><button class="btn primary" onclick="addSchedule()">予定を追加</button></div><div id="homeScheduleList"></div></div><div class="card" style="margin-top:18px"><h2>プロジェクト</h2><div id="projectList"></div></div></div></div></section>
+    <section id="inbox" class="panel"><div class="card"><h2>Inbox</h2><div class="inputrow"><input id="newTask2" placeholder="思いつきを追加..." onkeydown="if(event.key==='Enter')addTask('newTask2')"><button class="add" onclick="addTask('newTask2')">＋</button></div><div id="inboxOnly"></div></div></section>
+    <section id="tasks" class="panel"><div class="card"><h2>AI整理済みタスク</h2><div id="allTasks"></div></div></section>
+    <section id="projects" class="panel"><div class="card"><h2>プロジェクト</h2><div class="projectForm"><input id="newProject" placeholder="新しいプロジェクト名..." onkeydown="if(event.key==='Enter')addProject()"><button class="btn primary" onclick="addProject()">追加</button></div><div id="projectPanel"></div></div></section>
+    <section id="schedule" class="panel"><div class="card"><h2>スケジュール登録</h2><div class="scheduleForm"><input id="scheduleDate2" type="date"><input id="scheduleTime2" type="time"><input id="scheduleTitle2" type="text" placeholder="予定名を入力..." onkeydown="if(event.key==='Enter')addSchedule(2)"><button class="btn primary" onclick="addSchedule(2)">予定を追加</button></div><div id="scheduleList"></div></div></section>
+    <section id="done" class="panel"><div class="card"><h2>完了タスク</h2><div id="doneList"></div></div></section>
+    <section id="review" class="panel review"><div class="card"><h2>週1レビュー</h2><pre id="reviewText"></pre></div></section>
+  </main>
+</div><div class="toast" id="toast"></div>
+<script>
+const cats=['仕事','営業','ブログ','SNS','家庭','買い物','勉強','アイデア','いつかやる'];
+let tasks=JSON.parse(localStorage.getItem('aiSecretaryTasks')||'null')||[
+{text:'ブログのネタを考える',cat:'ブログ',time:30,priority:5,done:false,today:false,created:'10:30'},
+{text:'AIアプリのプロンプトを作る',cat:'アイデア',time:60,priority:4,done:false,today:false,created:'10:25'},
+{text:'YouTubeの企画を考える',cat:'SNS',time:45,priority:3,done:false,today:false,created:'10:20'},
+{text:'部屋の片付けをする',cat:'家庭',time:30,priority:2,done:false,today:false,created:'昨日'},
+{text:'買い物リストを作る',cat:'買い物',time:15,priority:3,done:false,today:false,created:'昨日'},
+{text:'読書メモをまとめる',cat:'勉強',time:20,priority:3,done:false,today:false,created:'昨日'}];
+let projects=JSON.parse(localStorage.getItem('aiSecretaryProjects')||'null')||['ブログ運営','AIアプリ開発','YouTube','勉強','家のこと'];
+const projectMap={'ブログ':'ブログ運営','SNS':'YouTube','アイデア':'AIアプリ開発','勉強':'勉強','家庭':'家のこと','買い物':'家のこと'};
+tasks.forEach(t=>{if(!t.project)t.project=projectMap[t.cat]||'仕事'});
+if(!projects.includes('仕事'))projects.push('仕事');
+let schedules=JSON.parse(localStorage.getItem('aiSecretarySchedules')||'null')||[
+{title:'打ち合わせ',date:'',time:'10:00'},
+{title:'資料作成',date:'',time:'14:00'}
+];
+function save(){localStorage.setItem('aiSecretaryTasks',JSON.stringify(tasks));localStorage.setItem('aiSecretarySchedules',JSON.stringify(schedules));localStorage.setItem('aiSecretaryProjects',JSON.stringify(projects))}
+function guessCat(t){if(/ブログ|記事|note/.test(t))return'ブログ';if(/SNS|X|インスタ|YouTube|投稿/.test(t))return'SNS';if(/営業|商談|顧客|メール|返信/.test(t))return'営業';if(/買|注文/.test(t))return'買い物';if(/掃除|片付|家|部屋|ごはん/.test(t))return'家庭';if(/勉強|読書|学/.test(t))return'勉強';if(/AI|アプリ|企画|アイデア/.test(t))return'アイデア';return'仕事'}
+function guessPriority(t){let p=3;if(/今日|至急|締切|明日|返信|予約/.test(t))p=5;else if(/作成|資料|商談|ブログ|AI/.test(t))p=4;else if(/いつか|メモ/.test(t))p=2;return p}
+function addTask(id='newTask'){const el=document.getElementById(id);const text=el.value.trim();if(!text)return;const d=new Date();const cat=guessCat(text);tasks.unshift({text,cat,project:projectMap[cat]||projects[0]||'仕事',time: text.length<8?15:30,priority:guessPriority(text),done:false,today:false,created:`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`});el.value='';save();render();toast('Inboxに入れました')}
+function todayPlease(){tasks.forEach(t=>t.today=false);tasks.filter(t=>!t.done).sort((a,b)=>b.priority-a.priority||a.time-b.time).slice(0,5).forEach(t=>t.today=true);save();render();toast('今日やることを選びました')}
+function endDay(){tasks.filter(t=>t.today&&!t.done).forEach(t=>t.today=false);save();render();toast('残タスクを明日に繰り越しました')}
+function weeklyReview(){showPanel('review');const done=tasks.filter(t=>t.done), left=tasks.filter(t=>!t.done);const later=left.filter(t=>t.priority<=2);const next=left.sort((a,b)=>b.priority-a.priority).slice(0,3);document.getElementById('reviewText').textContent=`## 今週完了\n${done.map(t=>'・'+t.text).join('\n')||'・まだありません'}\n\n## 残っていること\n${left.map(t=>'・'+t.text).join('\n')||'・ありません'}\n\n## 後回しが多いもの\n${later.map(t=>'・'+t.text).join('\n')||'・今のところ少なそうです'}\n\n## 削除して良さそうなもの\n・1週間以上動かないもの\n・今の目的と関係が薄いもの\n\n## 来週おすすめ3つ\n${next.map(t=>'・'+t.text).join('\n')||'・新しいタスクをInboxに入れてください'}`}
+function toggle(i){tasks[i].done=!tasks[i].done;if(tasks[i].done)tasks[i].today=false;save();render()}
+function removeTask(i){if(!confirm('このタスクを削除しますか？'))return;tasks.splice(i,1);save();render();toast('タスクを削除しました')}
+function addSchedule(panel=''){const suffix=panel===2?'2':'';const date=document.getElementById('scheduleDate'+suffix).value;const time=document.getElementById('scheduleTime'+suffix).value;const title=document.getElementById('scheduleTitle'+suffix).value.trim();if(!title){toast('予定名を入力してください');return}schedules.push({title,date,time});['','2'].forEach(suf=>{const d=document.getElementById('scheduleDate'+suf),tm=document.getElementById('scheduleTime'+suf),ti=document.getElementById('scheduleTitle'+suf);if(d)d.value='';if(tm)tm.value='';if(ti)ti.value=''});save();render();toast('予定を追加しました')}
+function removeSchedule(i){if(!confirm('この予定を削除しますか？'))return;schedules.splice(i,1);save();render();toast('予定を削除しました')}
+
+function addProject(){const el=document.getElementById('newProject');const name=el.value.trim();if(!name)return;if(projects.includes(name)){toast('同じプロジェクトがあります');return}projects.push(name);el.value='';save();render();toast('プロジェクトを追加しました')}
+function removeProject(name){const active=tasks.some(t=>!t.done&&t.project===name);if(active&&!confirm('このプロジェクト内の未完了タスクは「未分類」に移動します。削除しますか？'))return;tasks.forEach(t=>{if(t.project===name)t.project='未分類'});projects=projects.filter(p=>p!==name);if(!projects.includes('未分類'))projects.push('未分類');save();render();toast('プロジェクトを削除しました')}
+function setProject(i,name){tasks[i].project=name;save();render();toast('プロジェクトを変更しました')}
+function addProjectTask(name){const safe=name.replace(/[^a-zA-Z0-9ぁ-んァ-ヶ一-龠ー]/g,'_');const el=document.getElementById('pt_'+safe);const text=el.value.trim();if(!text)return;const d=new Date();const cat=guessCat(text);tasks.unshift({text,cat,project:name,time:text.length<8?15:30,priority:guessPriority(text),done:false,today:false,created:`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`});el.value='';save();render();toast('プロジェクトにタスクを追加しました')}
+function pLabel(p){return p===5?'最優先':p===4?'高':p===3?'中':'低'}
+function pClass(p){return 'p'+Math.max(2,p)}
+function projectOptions(selected){return projects.map(p=>`<option value="${p}" ${p===selected?'selected':''}>${p}</option>`).join('')}
+function taskRow(t,i,mode='inbox'){
+  const projectSelect=`<select class="taskSelect" onchange="setProject(${i},this.value)">${projectOptions(t.project||'未分類')}</select>`;
+  const details=mode==='all'||mode==='project'?`<small style="color:#64748b">${t.cat}・${t.time}分</small>`:'';
+  const rightToday=`<span class="priority ${pClass(t.priority)}">${pLabel(t.priority)}</span> <span class="time">⏱ ${t.time}分</span>`;
+  const rightOther= mode==='inbox'?`<span class="time">${t.created}</span>`:projectSelect;
+  return `<div class="item ${t.done?'done':''}"><div ${mode==='today'?`class="check" onclick="toggle(${i})"`:'class="dot"'}></div><div><div class="title">${t.text}</div>${details}</div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap">${mode==='today'?rightToday:rightOther}<button class="deleteBtn" onclick="removeTask(${i})">削除</button></div></div>`
+}
+function render(){const inbox=tasks.filter(t=>!t.done&&!t.today);const today=tasks.filter(t=>t.today&&!t.done);document.getElementById('inboxCount').textContent=inbox.length;document.getElementById('todayCount').textContent=today.length+'件';document.getElementById('inboxList').innerHTML=inbox.slice(0,6).map(t=>taskRow(t,tasks.indexOf(t))).join('')||'<div class="empty">思いつきを入れてください</div>';document.getElementById('inboxOnly').innerHTML=inbox.map(t=>taskRow(t,tasks.indexOf(t))).join('')||'<div class="empty">Inboxは空です</div>';document.getElementById('todayList').innerHTML=today.map(t=>taskRow(t,tasks.indexOf(t),'today')).join('')||'<div class="empty">「今日お願い」で表示されます</div>';document.getElementById('allTasks').innerHTML=tasks.filter(t=>!t.done).map(t=>taskRow(t,tasks.indexOf(t),'all')).join('')||'<div class="empty">未完了タスクはありません</div>';document.getElementById('doneList').innerHTML=tasks.filter(t=>t.done).map(t=>`<div class="item done"><div>✅</div><div>${t.text}</div><button class="btn" onclick="removeTask(${tasks.indexOf(t)})">削除</button></div>`).join('')||'<div class="empty">完了タスクはまだありません</div>';if(today[0]){document.getElementById('firstTask').innerHTML=`<small>✨ 最初にやるべき1件</small><h3>${today[0].text}（${today[0].time}分）</h3><p>まずはこれだけ。終わったらチェックを入れましょう。</p>`}const doneToday=tasks.filter(t=>t.done).length,total=today.length+doneToday;document.getElementById('progressText').textContent=`${doneToday} / ${total||0} 完了`;document.getElementById('bar').style.width= total? (doneToday/total*100)+'%':'0%';renderSchedules();renderProjects()}
+function renderSchedules(){const sorted=[...schedules].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const html=sorted.map(sch=>{const i=schedules.indexOf(sch);const date=sch.date?sch.date.replaceAll('-', '/'):'日付未設定';const time=sch.time||'時間未設定';return `<div class="scheduleItem"><div><strong>${sch.title}</strong><div class="scheduleMeta">${date}　${time}</div></div><button class="deleteBtn" onclick="removeSchedule(${i})">削除</button></div>`}).join('')||'<div class="empty">予定はまだありません</div>';document.getElementById('homeScheduleList').innerHTML=html;document.getElementById('scheduleList').innerHTML=html}
+function safeId(name){return name.replace(/[^a-zA-Z0-9ぁ-んァ-ヶ一-龠ー]/g,'_')}
+function renderProjects(){
+  const open=tasks.filter(t=>!t.done);
+  const counts={};
+  projects.forEach(p=>counts[p]=0);
+  open.forEach(t=>{const p=t.project||'未分類';counts[p]=(counts[p]||0)+1;if(!projects.includes(p))projects.push(p)});
+  const colors=['','f2','f3','f4','f5'];
+  let homeHtml=projects.map((p,idx)=>`<div class="folder" onclick="showPanel('projects')" style="cursor:pointer"><div class="folderIcon ${colors[idx%5]}"></div><div>${p}</div><div class="count">${counts[p]||0}</div></div>`).join('')||'<div class="empty">プロジェクトはありません</div>';
+  document.getElementById('projectList').innerHTML=homeHtml;
+  document.getElementById('projectPanel').innerHTML=projects.map((p,idx)=>{
+    const items=open.filter(t=>(t.project||'未分類')===p);
+    const sid=safeId(p);
+    return `<div class="projectBox"><div class="projectHead"><h3>📁 ${p} <span class="badge">${items.length}件</span></h3><button class="deleteBtn" onclick="removeProject('${p.replace(/'/g,"\\'")}')">削除</button></div>`+
+      (items.map(t=>taskRow(t,tasks.indexOf(t),'project')).join('')||'<div class="empty">このプロジェクトのタスクはありません</div>')+
+      `<div class="projectAddRow"><input class="projectTaskInput" id="pt_${sid}" placeholder="このプロジェクトにタスクを追加..." onkeydown="if(event.key==='Enter')addProjectTask('${p.replace(/'/g,"\\'")}')"><button class="btn" onclick="addProjectTask('${p.replace(/'/g,"\\'")}')">追加</button></div></div>`;
+  }).join('')||'<div class="empty">プロジェクトはありません</div>';
+}
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.panel===id))}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPanel(n.dataset.panel));function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+const todayStr=new Date().toISOString().slice(0,10);['scheduleDate','scheduleDate2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=todayStr});
+render();
+</script>
+</body>
+</html>
